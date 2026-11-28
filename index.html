@@ -159,6 +159,10 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 .stats span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .go{margin-top:auto;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 
+/* work */
+.work .card h3{font-size:24px}
+.w-role{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+
 /* contact & form */
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
 .contact-line{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);margin-bottom:10px}
@@ -212,6 +216,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU</button>
     <ul id="menu">
       <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#clients">Clients</a></li>
       <li><a href="#studio">Studio</a></li>
       <li><a href="#software">Software</a></li>
@@ -236,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
         <span class="name">Alex 'Tex' Bloch</span>
         <span class="role">Bristol, UK</span>
       </div>
-      <p class="lede">Technical Directing, Replay Operating, Broadcast Engineering &amp; Broadcast Management for live events and esports around the world — plus broadcast software built from the gallery up.</p>
+      <p class="lede">Broadcast Engineering, Technical Directing, Replay Operating &amp; Broadcast Management for live events and esports around the world — plus broadcast software built from the gallery up.</p>
       <div class="btns">
         <a href="#contact" class="btn primary">Get in touch</a>
         <a href="#software" class="btn">AB LIVE Software</a>
@@ -260,28 +265,53 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
   <div class="wrap">
     <div class="sec-head">
       <div><div class="eyebrow">Services</div><h2>What I do</h2></div>
-      <p>Extensive broadcast industry experience across every one of these roles, for the clients below. A fast learner who's always willing to take on new broadcast roles.</p>
+      <p>I've been working in live broadcast since 2020, freelance and in staff roles, and I'm currently Senior Broadcast Engineer at The Yogscast. I'm a fast learner and always happy to take on new roles.</p>
     </div>
     <div class="grid g4">
-      <div class="card"><span class="num">01 · TD</span><h3>Technical Directing</h3><p>Driving the vision mixer and running the show from the gallery, keeping every element on cue.</p></div>
-      <div class="card"><span class="num">02 · EVS</span><h3>Replay Operating</h3><p>Fast, clean replays and highlight packages that tell the story of the moment.</p></div>
-      <div class="card"><span class="num">03 · ENG</span><h3>Broadcast Engineering</h3><p>Designing, building and troubleshooting signal flow, routing, comms and transmission.</p></div>
-      <div class="card"><span class="num">04 · MGMT</span><h3>Broadcast Management</h3><p>Planning and leading productions end to end, from tech pack to final out.</p></div>
+      <div class="card"><span class="num">01 · ENG</span><h3>Broadcast Engineering</h3><p>Systems design and integration, flyaway galleries, studio builds, IP video and audio, RTMP/SRT and remote production. I've been engineer-in-charge on major esports and sports shows.</p></div>
+      <div class="card"><span class="num">02 · TD</span><h3>Technical Directing</h3><p>Vision mixing, camera and game switching and live graphics, run from the gallery and kept on cue from first frame to final out.</p></div>
+      <div class="card"><span class="num">03 · EVS</span><h3>Replay Operating</h3><p>Replays, highlight packages and playout, from esports observer setups to stage replay creation.</p></div>
+      <div class="card"><span class="num">04 · MGMT</span><h3>Broadcast Management</h3><p>Project management and producing: broadcast plans, crews of up to 25, budgets, run of shows and client activations.</p></div>
     </div>
 
     <div class="about" style="margin-top:48px">
       <div>
-        <p>I've worked events around the world and bring problem-solving skills to any show. I'm experienced with most production software and hardware, and I'm flexible and adaptable to whatever kit and workflow a production needs.</p>
+        <p>I've run broadcasts in the UK and abroad, from home and from clients' offices, studios, stadiums and arenas, including London, Sheffield, Manchester, Birmingham, Newcastle, Kraków and Malta. I bring problem-solving to every show, and I work with most production hardware and software.</p>
         <div class="chips">
-          <span class="chip">Ross Video</span><span class="chip">Blackmagic</span><span class="chip">Grass Valley</span><span class="chip">vMix</span><span class="chip">OBS</span><span class="chip">ATEM</span><span class="chip">Dante</span><span class="chip">Behringer X32</span>
+          <span class="chip">Ross Video</span><span class="chip">Ross XPression</span><span class="chip">EVS</span><span class="chip">Blackmagic</span><span class="chip">Sony mixers</span><span class="chip">Evertz NEXX</span><span class="chip">Nimbra MSR</span><span class="chip">vMix</span><span class="chip">OBS</span><span class="chip">Bitfocus Companion</span><span class="chip">Singularity</span><span class="chip">Dante</span><span class="chip">RTMP / SRT</span><span class="chip">IP video &amp; audio</span><span class="chip">AWS</span><span class="chip">Parsec · RDP · TeamViewer</span><span class="chip">Network infrastructure</span>
         </div>
       </div>
       <div class="facts">
+        <div class="fact"><span>Current</span><span>Senior Broadcast Engineer, The Yogscast</span></div>
         <div class="fact"><span>Based</span><span>Bristol, UK</span></div>
-        <div class="fact"><span>Works</span><span>Worldwide</span></div>
-        <div class="fact"><span>Focus</span><span>Live events &amp; esports</span></div>
+        <div class="fact"><span>Works</span><span>UK &amp; worldwide</span></div>
+        <div class="fact"><span>Languages</span><span>English · Fluent French</span></div>
         <div class="fact"><span>Business</span><span>AB LIVE</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Selected work</div><h2>On the credits</h2></div>
+      <p>Some recent shows and the roles I played on them.</p>
+    </div>
+    <div class="grid g3 work">
+      <div class="card"><span class="w-role">Senior Broadcast Engineer · 2024–now</span><h3>The Yogscast</h3><p>I report to the CEO and own broadcast video and audio, systems design and integration. On Camp Yog I designed the broadcast graphics and ran the technical side of the two-week show. On Jingle Jam I was studio engineer and vision mixer across two galleries.</p></div>
+      <div class="card"><span class="w-role">XPression GFX operator &amp; integrator</span><h3>Esports World Cup</h3><p>I ran all the broadcast graphics and some of the in-arena graphics over six weeks, keeping updates and new custom graphics integrated and working.</p></div>
+      <div class="card"><span class="w-role">Lead Engineer · Engineer-in-charge</span><h3>ESL / DreamHack</h3><p>I was Lead Engineer on the IEM Kraków B-stream and engineer on the DreamLeague S28 and S29 A-stream and ESL One Birmingham. Each time I stepped up to engineer-in-charge.</p></div>
+      <div class="card"><span class="w-role">Solo Engineer</span><h3>ESPN × MVP Boxing</h3><p>The world feed for MVP's women's boxing event in London. I rigged a full flyaway gallery and remote camera positions in 24 hours, then took it all down after the show.</p></div>
+      <div class="card"><span class="w-role">XPression integrator &amp; operator</span><h3>Tottenham Hotspur FC</h3><p>I control the stadium graphics at Premier League home fixtures.</p></div>
+      <div class="card"><span class="w-role">Vision &amp; Broadcast Engineer</span><h3>NEP UK</h3><p>Premier League, Champions League, FA Cup and other studio programmes.</p></div>
+      <div class="card"><span class="w-role">PM · TD · Director · GFX</span><h3>Red Bull</h3><p>League of Their Own (XPression for the arena and broadcast), Campus Clutch (project manager and TD), the Insomnia 70 stage (500+ competitors, 8,000+ live viewers) and Home Ground (director and replay operator).</p></div>
+      <div class="card"><span class="w-role">Technical Director · Broadcast Director</span><h3>Riot Games</h3><p>I was TD on the VCT EMEA 2023 multi-language broadcast, and director and project manager on the eight-week Balkan rebroadcast of VCT EMEA.</p></div>
+      <div class="card"><span class="w-role">Broadcast Engineer · TD</span><h3>EA &amp; Respawn</h3><p>The Apex Legends Community Cup and Nessie Cup. I built 9-PC and 6-PC observer setups, then ran graphics plus camera and game switching live.</p></div>
+      <div class="card"><span class="w-role">Studio design &amp; integration</span><h3>Endpoint</h3><p>I designed and built a full production studio for in-person and remote streams, in a room that also serves as an MCR and a bootcamp.</p></div>
+      <div class="card"><span class="w-role">Broadcast support · Producer</span><h3>Meta &amp; Microsoft</h3><p>Through EPICLAN Services, I ran internal broadcasts for Meta staff worldwide with live captions, and produced Microsoft's partner conference.</p></div>
+      <div class="card"><span class="w-role">LED &amp; replay playout</span><h3>Pokémon EUIC</h3><p>I managed the LED panels and created and played out replays for the video game stage at ExCeL London.</p></div>
     </div>
   </div>
 </section>
@@ -290,22 +320,34 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
 <section id="clients">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Credits</div><h2>Previous clients</h2></div>
-      <p>A selection of the brands, leagues and events I've worked with.</p>
+      <div><div class="eyebrow">Credits</div><h2>Clients</h2></div>
+      <p>A selection of the brands, broadcasters, leagues and events I've worked with.</p>
     </div>
     <div class="clients">
-      <div class="client">BLAST</div>
-      <div class="client">VCT EMEA</div>
+      <div class="client">The Yogscast</div>
+      <div class="client">Esports World Cup</div>
+      <div class="client">ESL / DreamHack</div>
+      <div class="client">ESPN</div>
+      <div class="client">Tottenham Hotspur FC</div>
+      <div class="client">NEP UK</div>
       <div class="client">Red Bull Gaming</div>
-      <div class="client">EA Games</div>
+      <div class="client">Riot Games</div>
+      <div class="client">EA &amp; Respawn</div>
+      <div class="client">Epic Games</div>
+      <div class="client">Meta</div>
+      <div class="client">Microsoft</div>
+      <div class="client">BLAST</div>
       <div class="client">Logitech</div>
       <div class="client">Lenovo Legion</div>
-      <div class="client">The Yogscast</div>
       <div class="client">Pokémon EUIC</div>
+      <div class="client">Konami</div>
+      <div class="client">VCT EMEA</div>
       <div class="client">Malta Cyber Series 7</div>
       <div class="client">Gaming Malta</div>
       <div class="client">Tradeit</div>
       <div class="client">EPICLAN Services</div>
+      <div class="client">Endpoint</div>
+      <div class="client">ProjektGAP</div>
     </div>
   </div>
 </section>
