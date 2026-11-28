@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080C">
+<title>AB LIVE · Live Broadcast Production</title>
+<meta name="description" content="AB LIVE — Alex 'Tex' Bloch. Technical directing, replay operating, broadcast engineering and broadcast management, plus broadcast software built for live production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306080C'/%3E%3Crect x='10' y='22' width='44' height='20' rx='4' fill='%23E3141F' transform='skewX(-8)'/%3E%3Ctext x='33' y='38' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-style='italic' font-size='15' fill='%23fff' text-anchor='middle'%3ELIVE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* AB LIVE design pack: near-black broadcast canvas, blue studio glow, red LIVE accent,
+   Barlow Condensed display, Barlow body, JetBrains Mono for labels & data. */
+:root{
+  --bg:#06080C;--bg2:#0A0D12;--panel:#0E1117;--panel2:#141821;--raise:#1A1F29;
+  --line:#1E2025;--line2:#2A2E37;--text:#F2F2F2;--text2:#D9DADC;--muted:#A9ACB2;--dim:#8A8D93;
+  --accent:#E3141F;--good:#2BB673;--warn:#F2A93B;--info:#4C8DFF;--blue:#2E62B4;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:6px;--max:1180px;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0}
+body{font:16px/1.6 var(--body);color:var(--text2);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 700px at 85% -10%,rgba(46,98,180,.28),rgba(20,44,92,.12) 40%,transparent 70%),
+    radial-gradient(900px 600px at -10% 110%,rgba(28,62,124,.22),transparent 60%),
+    var(--bg);background-attachment:fixed}
+a{color:var(--text);text-decoration:none}
+a:hover{color:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--text);margin:0;letter-spacing:.02em;line-height:1.05}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* wordmark */
+.wordmark{display:flex;flex-direction:column;gap:3px}
+.wm-top{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:26px;line-height:1;letter-spacing:.02em;color:#F2F2F2}
+.wm-live{display:block;padding:3px 7px 2px;border-radius:3px;background:var(--accent);color:#fff;font-style:italic;font-size:19px;line-height:1}
+.wm-tag{font-family:var(--display);font-weight:600;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,8,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-radius:4px}
+.nav ul a:hover{color:var(--text);background:var(--raise)}
+.nav .cta{background:var(--accent);color:#fff}
+.nav .cta:hover{background:#ff2430;color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:4px;padding:6px 10px;font-family:var(--mono);font-size:12px;cursor:pointer}
+
+/* tally / labels */
+.tally{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(227,20,31,.8);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--accent)}
+
+/* hero */
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.hero-top{display:flex;gap:24px;align-items:center;margin-bottom:28px}
+.tc{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.hero h1{font-size:clamp(46px,7.2vw,92px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 .live{display:inline-block;background:var(--accent);color:#fff;font-style:italic;padding:0 .14em;border-radius:6px;transform:skewX(-4deg)}
+.lower-third{display:inline-flex;align-items:stretch;margin:26px 0 22px}
+.lower-third .bar{width:6px;background:var(--accent)}
+.lower-third .name{background:#F2F2F2;color:#0D0E10;font-family:var(--display);font-weight:700;font-size:22px;padding:6px 14px 5px 11px;text-transform:uppercase;letter-spacing:.03em}
+.lower-third .role{background:rgba(14,17,23,.9);border:1px solid var(--line2);border-left:none;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0 14px;display:flex;align-items:center}
+.hero .lede{font-size:19px;color:var(--text2);max-width:620px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:var(--r);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--raise);border-color:#3a3f4a;color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#ff2430;border-color:#ff2430}
+.btn.sm{padding:9px 14px;font-size:13px}
+
+/* monitor (hero right) */
+.monitor{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:10px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(46,98,180,.15)}
+.mon-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.mv{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.mv .tile{aspect-ratio:16/9;border-radius:4px;border:2px solid var(--line2);position:relative;overflow:hidden;background:#0b0e14}
+.mv .tile.pgm{border-color:var(--accent)}
+.mv .tile.pvw{border-color:var(--good)}
+.mv .tile span{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--text);background:rgba(0,0,0,.55);padding:1px 5px;border-radius:2px}
+.bars{position:absolute;inset:0;display:flex}
+.bars i{flex:1}
+.t1{background:radial-gradient(120% 90% at 30% 20%,rgba(76,141,255,.35),transparent 60%),linear-gradient(160deg,#121a2a,#06080c)}
+.t2{background:radial-gradient(90% 80% at 70% 70%,rgba(227,20,31,.28),transparent 60%),linear-gradient(200deg,#1a1216,#06080c)}
+.t4{background:repeating-linear-gradient(90deg,#0f131b 0 14px,#121722 14px 28px)}
+.meters{display:flex;gap:3px;height:34px;align-items:flex-end;margin-top:10px}
+.meters i{flex:1;background:linear-gradient(0deg,var(--good) 0 60%,var(--warn) 60% 85%,var(--accent) 85%);border-radius:1px;animation:lvl 1.2s ease-in-out infinite alternate}
+@keyframes lvl{from{clip-path:inset(70% 0 0 0)}to{clip-path:inset(15% 0 0 0)}}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;text-transform:uppercase;margin-top:12px}
+.sec-head p{max-width:520px;color:var(--muted);margin:0}
+
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,rgba(20,24,33,.92),rgba(14,17,23,.92));border:1px solid var(--line2);border-radius:10px;padding:24px;position:relative}
+.card h3{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.card p{color:var(--muted);font-size:15px;margin:0}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:16px;display:block}
+
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.about p{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line2);border-radius:4px;background:var(--panel);color:var(--text2)}
+.facts{display:grid;gap:10px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:rgba(14,17,23,.7)}
+.fact span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fact span:last-child{color:var(--text);font-weight:600;text-align:right}
+
+.clients{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.client{background:var(--panel);padding:26px 18px;text-align:center;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);transition:background .15s,color .15s;min-height:92px;display:flex;align-items:center;justify-content:center}
+.client:hover{background:var(--panel2);color:#fff}
+
+.studio ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.studio li{font-size:14px;color:var(--text2);padding-left:16px;position:relative}
+.studio li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--accent);border-radius:1px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--info);border:1px solid rgba(76,141,255,.4);padding:3px 7px;border-radius:3px;margin-bottom:14px}
+
+/* products */
+.products{display:grid;gap:18px}
+.product{display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:start;padding:30px}
+.p-ico{width:96px;height:96px;border-radius:10px;border:1px solid var(--line2);background:radial-gradient(80% 80% at 30% 20%,rgba(46,98,180,.35),transparent 70%),var(--bg2);display:grid;place-items:center}
+.p-ico svg{width:44px;height:44px;stroke:var(--text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:3px;display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-web{color:var(--good);border:1px solid rgba(43,182,115,.4)}
+.s-dl{color:var(--info);border:1px solid rgba(76,141,255,.4)}
+.s-app{color:var(--warn);border:1px solid rgba(242,169,59,.4)}
+.platform{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.product h3{font-size:30px;margin-bottom:10px}
+.product .p-desc{color:var(--text2);font-size:16px;max-width:640px;margin-bottom:14px}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.feat li{font-size:14px;color:var(--muted);padding-left:16px;position:relative}
+.feat li::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+.p-act{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:200px}
+.p-act small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);text-align:center;text-transform:uppercase}
+
+/* BLK MKT partners */
+.partner{display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.partner:hover{border-color:var(--accent);transform:translateY(-2px)}
+.partner h3{font-size:30px}
+.partner .tag{align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:20px 0}
+.stats div{background:var(--bg2);padding:12px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:24px;color:var(--text);line-height:1.1}
+.stats span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.go{margin-top:auto;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* contact & form */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
+.contact-line{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);margin-bottom:10px}
+.contact-line .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);width:72px;flex:none}
+.contact-line .v{color:var(--text);font-weight:600;word-break:break-all}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+input,select,textarea{font:15px/1.4 var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:6px;padding:11px 12px;width:100%;letter-spacing:0;text-transform:none}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,20,31,.18)}
+textarea{min-height:110px;resize:vertical}
+.form-note{font-size:13px;color:var(--dim);margin:0}
+.ok{display:none;padding:14px 16px;border:1px solid rgba(43,182,115,.45);background:rgba(43,182,115,.08);border-radius:6px;color:var(--text)}
+.ok.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+@media (max-width:980px){
+  .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr}
+  .clients{grid-template-columns:repeat(2,1fr)}
+  .product{grid-template-columns:1fr;gap:18px}
+  .p-ico{width:64px;height:64px}.p-ico svg{width:30px;height:30px}
+  .p-act{flex-direction:row;flex-wrap:wrap;min-width:0}
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 16px}
+  .nav ul.open{display:flex}
+}
+@media (max-width:600px){
+  .g4,.g2,.row,.feat{grid-template-columns:1fr}
+  .hero{padding:56px 0 48px}
+  section{padding:60px 0}
+  .lower-third .role{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="wordmark" aria-label="AB LIVE home">
+      <div class="wm-top"><span>AB</span><span class="wm-live">LIVE</span></div>
+      <div class="wm-tag">Live Broadcast Production</div>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU</button>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#blkmkt">BLK MKT</a></li>
+      <li><a href="#contact" class="cta">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-top">
+        <span class="tally"><span class="dot"></span>On Air</span>
+        <span class="tc" id="tc">TC 00:00:00:00</span>
+      </div>
+      <h1>Broadcast,<br>done <span class="live">live</span>.</h1>
+      <div class="lower-third">
+        <span class="bar"></span>
+        <span class="name">Alex 'Tex' Bloch</span>
+        <span class="role">Bristol, UK</span>
+      </div>
+      <p class="lede">Technical Directing, Replay Operating, Broadcast Engineering &amp; Broadcast Management for live events and esports around the world — plus broadcast software built from the gallery up.</p>
+      <div class="btns">
+        <a href="#contact" class="btn primary">Get in touch</a>
+        <a href="#software" class="btn">AB LIVE Software</a>
+      </div>
+    </div>
+    <div class="monitor" aria-hidden="true">
+      <div class="mon-head"><span>Multiview · Gallery A</span><span class="tally" style="font-size:10px"><span class="dot"></span>PGM</span></div>
+      <div class="mv">
+        <div class="tile pgm t1"><span>PGM</span></div>
+        <div class="tile pvw t2"><span>PVW</span></div>
+        <div class="tile"><div class="bars"><i style="background:#c0c0c0"></i><i style="background:#c0c000"></i><i style="background:#00c0c0"></i><i style="background:#00c000"></i><i style="background:#c000c0"></i><i style="background:#c00000"></i><i style="background:#0000c0"></i></div><span>BARS</span></div>
+        <div class="tile t4"><span>REPLAY A</span></div>
+      </div>
+      <div class="meters"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.1s"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Services</div><h2>What I do</h2></div>
+      <p>Extensive broadcast industry experience across every one of these roles, for the clients below. A fast learner who's always willing to take on new broadcast roles.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><span class="num">01 · TD</span><h3>Technical Directing</h3><p>Driving the vision mixer and running the show from the gallery, keeping every element on cue.</p></div>
+      <div class="card"><span class="num">02 · EVS</span><h3>Replay Operating</h3><p>Fast, clean replays and highlight packages that tell the story of the moment.</p></div>
+      <div class="card"><span class="num">03 · ENG</span><h3>Broadcast Engineering</h3><p>Designing, building and troubleshooting signal flow, routing, comms and transmission.</p></div>
+      <div class="card"><span class="num">04 · MGMT</span><h3>Broadcast Management</h3><p>Planning and leading productions end to end, from tech pack to final out.</p></div>
+    </div>
+
+    <div class="about" style="margin-top:48px">
+      <div>
+        <p>I've worked events around the world and bring problem-solving skills to any show. I'm experienced with most production software and hardware, and I'm flexible and adaptable to whatever kit and workflow a production needs.</p>
+        <div class="chips">
+          <span class="chip">Ross Video</span><span class="chip">Blackmagic</span><span class="chip">Grass Valley</span><span class="chip">vMix</span><span class="chip">OBS</span><span class="chip">ATEM</span><span class="chip">Dante</span><span class="chip">Behringer X32</span>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>Based</span><span>Bristol, UK</span></div>
+        <div class="fact"><span>Works</span><span>Worldwide</span></div>
+        <div class="fact"><span>Focus</span><span>Live events &amp; esports</span></div>
+        <div class="fact"><span>Business</span><span>AB LIVE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Credits</div><h2>Previous clients</h2></div>
+      <p>A selection of the brands, leagues and events I've worked with.</p>
+    </div>
+    <div class="clients">
+      <div class="client">BLAST</div>
+      <div class="client">VCT EMEA</div>
+      <div class="client">Red Bull Gaming</div>
+      <div class="client">EA Games</div>
+      <div class="client">Logitech</div>
+      <div class="client">Lenovo Legion</div>
+      <div class="client">The Yogscast</div>
+      <div class="client">Pokémon EUIC</div>
+      <div class="client">Malta Cyber Series 7</div>
+      <div class="client">Gaming Malta</div>
+      <div class="client">Tradeit</div>
+      <div class="client">EPICLAN Services</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Studio options</div><h2>Hire the gallery</h2></div>
+      <p>Remote and in-person studio and PC rental options. Get in touch for availability and pricing.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card studio">
+        <span class="tag">Remote · Rental</span>
+        <h3>Remote Studio</h3>
+        <p>A full remote studio with an on-site technician and direct support.</p>
+        <ul>
+          <li>6× PC setup</li>
+          <li>2× DeckLink Quad · 2× DeckLink Duo</li>
+          <li>2× DeckLink Mini Recorder</li>
+          <li>Blackmagic Smart Videohub 12×12</li>
+          <li>Blackmagic ATEM 4 M/E Broadcast Studio</li>
+          <li>Dante or XLR audio · 2× X32 Rack</li>
+          <li>Network up to 1 Gb/s</li>
+        </ul>
+      </div>
+      <div class="card studio">
+        <span class="tag">Remote · Rental</span>
+        <h3>PC Rental</h3>
+        <p>Broadcast-ready PCs you rent and operate remotely.</p>
+        <ul>
+          <li>2× Ryzen 9 5950X · RTX 3090 Ti · 64GB</li>
+          <li>3× Ryzen 7 5800X · RTX 3070 · 32GB</li>
+          <li>2× Intel i9-9900K · RTX 3080 · 32GB</li>
+          <li>1× Intel i7-7700K · GTX 1080 · 32GB</li>
+        </ul>
+      </div>
+      <div class="card studio">
+        <span class="tag">Sheffield · Remote or in person</span>
+        <h3>Fleshed-Out Studio</h3>
+        <p>At Endpoint HQ, Sheffield, with an on-site technician. Rent with the media space or just the broadcast gallery.</p>
+        <ul>
+          <li>8× PC setup (extendable)</li>
+          <li>DeckLink Quad · DeckLink Duo</li>
+          <li>2× DeckLink Mini Recorder 4K</li>
+          <li>Blackmagic ATEM Constellation 2 M/E</li>
+          <li>XLR audio · X32 Compact</li>
+          <li>Network up to 10 Gb/s</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">AB LIVE Software</div><h2>Tools built for the gallery</h2></div>
+      <p>Software I've built to run my own productions, now available to other crews and venues. Request access below and I'll get back to you.</p>
+    </div>
+
+    <div class="products">
+
+      <article class="card product" id="timesheets">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-web">Web app</span><span class="platform">timesheets.ablive.tech</span></div>
+          <h3>AB LIVE Timesheets</h3>
+          <p class="p-desc">A multi-user timesheet tracker for freelance crew and production teams. The admin logs the hours and assigns them to each person, then exports clean reports and invoices in seconds.</p>
+          <ul class="feat">
+            <li>Individual logins for every crew member</li>
+            <li>Export to a styled Google Sheet</li>
+            <li>One-click invoice generation &amp; archive</li>
+            <li>Clean hours-report PDFs as proof for clients</li>
+            <li>Live exchange rates for multi-currency jobs</li>
+            <li>Runs in any browser, desktop or phone</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE Timesheets" data-type="Access">Request access</button>
+          <a class="btn sm" href="https://timesheets.ablive.tech" target="_blank" rel="noopener">Sign in</a>
+        </div>
+      </article>
+
+      <article class="card product" id="stream-server">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-dl">Server download</span><span class="platform">Self-hosted · Web portal</span></div>
+          <h3>AB LIVE Stream Server</h3>
+          <p class="p-desc">An RTMP &amp; SRT relay and encoding server with a web portal — the power of Wowza without the complexity. Take feeds in, record them, re-encode and push them wherever they need to go.</p>
+          <ul class="feat">
+            <li>RTMP and SRT ingest, relay &amp; restream</li>
+            <li>Live encoding and transcoding</li>
+            <li>SDI inputs via Blackmagic DeckLink or AJA</li>
+            <li>Record to local drives or a NAS (e.g. TrueNAS)</li>
+            <li>YouTube &amp; Twitch presets plus a public server list</li>
+            <li>Per-user access to redistributable streams</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE Stream Server" data-type="Download">Request download</button>
+          <small>Linux server install</small>
+        </div>
+      </article>
+
+      <article class="card product" id="production-manager">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-web">Web app</span><span class="platform">Admin &amp; crew logins</span></div>
+          <h3>AB LIVE Production Manager</h3>
+          <p class="p-desc">One hub for every production you're running. Bring in your existing paperwork, build the plans, and give each crew member exactly the parts they need to see.</p>
+          <ul class="feat">
+            <li>Admin home across multiple live projects</li>
+            <li>Import master docs, tech &amp; production packs</li>
+            <li>Production brief &amp; risk assessments</li>
+            <li>Camera, gallery &amp; floor plans</li>
+            <li>Production schedule and accounts</li>
+            <li>Assign items to crew, with per-section access</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE Production Manager" data-type="Access">Request access</button>
+        </div>
+      </article>
+
+      <article class="card product" id="hud">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 15h20M6 9h4M16 9h2"/><circle cx="17" cy="11" r="0.5"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-app">Desktop app</span><span class="platform">Custom HUD software</span></div>
+          <h3>AB LIVE HUD</h3>
+          <p class="p-desc">A custom observer and broadcast HUD for esports productions, with camera control built in so your player cams follow the action automatically.</p>
+          <ul class="feat">
+            <li>CS2 observer HUD with live radar</li>
+            <li>Out-of-game and replay modes</li>
+            <li>vMix player-camera switching</li>
+            <li>ATEM M/E camera switching</li>
+            <li>Multi-game: Rocket League, Dota 2, Apex, PUBG Mobile</li>
+            <li>Custom-branded to your event</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE HUD" data-type="Access">Request access</button>
+        </div>
+      </article>
+
+      <article class="card product" id="gizsmart">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-app">Windows app</span><span class="platform">Works with Gizmo</span></div>
+          <h3>AB LIVE GizSmart</h3>
+          <p class="p-desc">A Gizmo booking companion for gaming centres and LANs. It knows which games run on which rows of PCs, so when a row is booked or down, the games on offer update themselves.</p>
+          <ul class="feat">
+            <li>Linked to your Gizmo setup</li>
+            <li>Games mapped to PC rows (incl. multi-row titles)</li>
+            <li>Removes games when a row is unavailable</li>
+            <li>Live monitor output with your own layout</li>
+            <li>Custom background and available-games list</li>
+            <li>Windows .exe — modern and retro skins</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE GizSmart" data-type="Access">Request access</button>
+        </div>
+      </article>
+
+      <article class="card product" id="sync-test">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v14M10 5v14M14 5v14M18 5v14"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-web">Free · Web tool</span><span class="platform">sync.ablive.tech</span></div>
+          <h3>AB LIVE Sync Test</h3>
+          <p class="p-desc">A test signal in your browser. Put it full-screen on any display or capture it to check colour, levels and lip sync anywhere in your chain. No login and nothing to install.</p>
+          <ul class="feat">
+            <li>SMPTE colour bars</li>
+            <li>Other colour bar patterns</li>
+            <li>Audio/video sync test</li>
+            <li>Switch between patterns instantly</li>
+            <li>Runs full-screen on any display</li>
+            <li>Free to use, no account needed</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <a class="btn primary sm" href="https://sync.ablive.tech" target="_blank" rel="noopener">Open Sync Test</a>
+          <small>No login needed</small>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLK MKT -->
+<section id="blkmkt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Also from the team</div><h2>BLK MKT Productions</h2></div>
+      <p>Full event production and equipment rental: all your event solutions in one place, built by and for the community.</p>
+    </div>
+    <div class="grid g2">
+      <a class="card partner" href="https://blkmktprod.com" target="_blank" rel="noopener">
+        <span class="tag">Event production</span>
+        <h3>BLK MKT Productions</h3>
+        <p>What started as a small production team now runs full event projects, with members all over the world. Clients include Red Bull, Riot Games, BLAST, Logitech G and Endpoint.</p>
+        <div class="stats">
+          <div><b>60+</b><span>Projects</span></div>
+          <div><b>12</b><span>International events</span></div>
+          <div><b>43</b><span>Members</span></div>
+        </div>
+        <span class="go">blkmktprod.com →</span>
+      </a>
+      <a class="card partner" href="https://bmprental.co.uk" target="_blank" rel="noopener">
+        <span class="tag">Equipment rental</span>
+        <h3>BMP Rental</h3>
+        <p>Broadcast, production and event equipment for hire from BLK MKT Productions. Browse the kit and book it for your next show.</p>
+        <div class="stats">
+          <div><b>Broadcast</b><span>Kit</span></div>
+          <div><b>Event</b><span>Kit</span></div>
+          <div><b>UK</b><span>Based</span></div>
+        </div>
+        <span class="go">bmprental.co.uk →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Contact</div><h2>Get in touch</h2></div>
+      <p>Booking me for a show, hiring the studio, or requesting access to AB LIVE software — drop me a message.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <a class="contact-line" href="mailto:alexbloch@icloud.com"><span class="k">Email</span><span class="v">alexbloch@icloud.com</span></a>
+        <a class="contact-line" href="https://x.com/TheTex141" target="_blank" rel="noopener"><span class="k">X</span><span class="v">@TheTex141</span></a>
+        <div class="contact-line"><span class="k">Discord</span><span class="v">TheTex141</span></div>
+        <div class="contact-line"><span class="k">Based</span><span class="v">Bristol, UK</span></div>
+      </div>
+
+      <div class="card">
+        <form id="req-form" novalidate>
+          <div class="row">
+            <label>Name<input name="name" required autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="row">
+            <label>Company / Event<input name="company" autocomplete="organization"></label>
+            <label>Enquiry
+              <select name="product" id="product">
+                <option value="General enquiry">General enquiry / booking</option>
+                <option value="Studio hire">Studio hire</option>
+                <option value="AB LIVE Timesheets">Access · AB LIVE Timesheets</option>
+                <option value="AB LIVE Stream Server">Download · AB LIVE Stream Server</option>
+                <option value="AB LIVE Production Manager">Access · AB LIVE Production Manager</option>
+                <option value="AB LIVE HUD">Access · AB LIVE HUD</option>
+                <option value="AB LIVE GizSmart">Access · AB LIVE GizSmart</option>
+              </select>
+            </label>
+          </div>
+          <label>Message<textarea name="message" id="message" placeholder="Tell me about your show, venue or what you'd use the software for."></textarea></label>
+          <div class="btns" style="margin-top:4px;align-items:center">
+            <button class="btn primary" type="submit">Send request</button>
+            <p class="form-note" id="form-note">Goes straight to alexbloch@icloud.com.</p>
+          </div>
+          <div class="ok" id="ok" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="wordmark">
+      <div class="wm-top" style="font-size:20px"><span>AB</span><span class="wm-live" style="font-size:15px">LIVE</span></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://timesheets.ablive.tech" target="_blank" rel="noopener">Timesheets</a>
+      <a href="https://sync.ablive.tech" target="_blank" rel="noopener">Sync Test</a>
+      <a href="https://blkmktprod.com" target="_blank" rel="noopener">BLK MKT</a>
+      <a href="https://bmprental.co.uk" target="_blank" rel="noopener">BMP Rental</a>
+      <a href="mailto:alexbloch@icloud.com">alexbloch@icloud.com</a>
+    </div>
+    <div class="mono" style="font-size:11px;letter-spacing:.12em">© <span id="yr"></span> AB LIVE · BRISTOL, UK</div>
+  </div>
+</footer>
+
+<script>
+/* ---- Config ----
+   Leave FORM_ENDPOINT empty and the form opens a pre-filled email to CONTACT_EMAIL.
+   Paste a Formspree / Web3Forms / Getform endpoint here to have requests submitted
+   directly from the page instead. */
+const FORM_ENDPOINT = "";
+const CONTACT_EMAIL = "alexbloch@icloud.com";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// running timecode (25fps)
+(function(){
+  const el = document.getElementById('tc'); const t0 = performance.now();
+  const p = n => String(n).padStart(2,'0');
+  function tick(){
+    const f = Math.floor((performance.now()-t0)/40);
+    const fr=f%25, s=Math.floor(f/25)%60, m=Math.floor(f/1500)%60, h=Math.floor(f/90000)%24;
+    el.textContent = `TC ${p(h)}:${p(m)}:${p(s)}:${p(fr)}`;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// mobile menu
+const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+// request buttons preselect the form
+document.querySelectorAll('[data-req]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('product').value = b.dataset.req;
+  const msg = document.getElementById('message');
+  if (!msg.value) msg.placeholder = b.dataset.type === 'Download'
+    ? "What's your setup? (server OS, inputs, where you're streaming to)"
+    : "What would you use it for? Roughly how many users?";
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => document.querySelector('#req-form [name=name]').focus({preventScroll:true}), 500);
+}));
+
+// form submit
+const form = document.getElementById('req-form'), ok = document.getElementById('ok');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email)) {
+    ok.style.borderColor='rgba(227,20,31,.5)'; ok.style.background='rgba(227,20,31,.08)';
+    ok.textContent = 'Please add your name and a valid email.'; ok.classList.add('show'); return;
+  }
+  ok.style.borderColor=''; ok.style.background='';
+  const subject = `[AB LIVE] ${d.product} — ${d.name}`;
+  if (FORM_ENDPOINT) {
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({...d, _subject: subject})});
+      if (!r.ok) throw 0;
+      form.reset(); ok.textContent = "Thanks — your request is in. I'll be in touch soon."; ok.classList.add('show'); return;
+    } catch { /* fall back to email */ }
+  }
+  const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany / Event: ${d.company || '-'}\nEnquiry: ${d.product}\n\n${d.message || ''}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  ok.textContent = 'Your email app should open with the request filled in — just hit send.'; ok.classList.add('show');
+});
+</script>
+</body>
+</html>
