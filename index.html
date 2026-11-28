@@ -163,6 +163,19 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 .work .card h3{font-size:24px}
 .w-role{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 
+/* app filter */
+.filter{position:sticky;top:64px;z-index:10;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin:-10px 0 28px;background:linear-gradient(var(--bg) 70%,transparent)}
+.f-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.f-btn span{font-family:var(--mono);font-size:11px;letter-spacing:0;color:var(--dim);background:var(--raise);padding:1px 6px;border-radius:3px}
+.f-btn:hover{color:var(--text);border-color:#3a3f4a}
+.f-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.f-btn.on span{background:rgba(0,0,0,.25);color:#fff}
+.p-group+.p-group{margin-top:44px}
+.p-group[hidden]{display:none}
+.g-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.g-head h3{font-size:26px;font-weight:800;text-transform:uppercase}
+.g-head span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
 /* contact & form */
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
 .contact-line{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);margin-bottom:10px}
@@ -409,8 +422,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
       <p>Software I've built to run my own productions, now available to other crews and venues. Request access below and I'll get back to you.</p>
     </div>
 
-    <div class="products">
-
+    <div class="filter" role="tablist" aria-label="Filter apps">
+      <button class="f-btn on" data-f="all" role="tab" aria-selected="true">All <span>6</span></button>
+      <button class="f-btn" data-f="web" role="tab" aria-selected="false">Web apps <span>3</span></button>
+      <button class="f-btn" data-f="software" role="tab" aria-selected="false">Software <span>3</span></button>
+    </div>
+    <div class="p-group" data-group="web">
+      <div class="g-head"><h3>Web apps</h3><span>Run in the browser · nothing to install</span></div>
+      <div class="products">
       <article class="card product" id="timesheets">
         <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
         <div>
@@ -431,28 +450,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
           <a class="btn sm" href="https://timesheets.ablive.tech" target="_blank" rel="noopener">Sign in</a>
         </div>
       </article>
-
-      <article class="card product" id="stream-server">
-        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div>
-        <div>
-          <div class="p-meta"><span class="status s-dl">Server download</span><span class="platform">Self-hosted · Web portal</span></div>
-          <h3>AB LIVE Stream Server</h3>
-          <p class="p-desc">An RTMP &amp; SRT relay and encoding server with a web portal — the power of Wowza without the complexity. Take feeds in, record them, re-encode and push them wherever they need to go.</p>
-          <ul class="feat">
-            <li>RTMP and SRT ingest, relay &amp; restream</li>
-            <li>Live encoding and transcoding</li>
-            <li>SDI inputs via Blackmagic DeckLink or AJA</li>
-            <li>Record to local drives or a NAS (e.g. TrueNAS)</li>
-            <li>YouTube &amp; Twitch presets plus a public server list</li>
-            <li>Per-user access to redistributable streams</li>
-          </ul>
-        </div>
-        <div class="p-act">
-          <button class="btn primary sm" data-req="AB LIVE Stream Server" data-type="Download">Request download</button>
-          <small>Linux server install</small>
-        </div>
-      </article>
-
       <article class="card product" id="production-manager">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
         <div>
@@ -472,47 +469,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
           <button class="btn primary sm" data-req="AB LIVE Production Manager" data-type="Access">Request access</button>
         </div>
       </article>
-
-      <article class="card product" id="hud">
-        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 15h20M6 9h4M16 9h2"/><circle cx="17" cy="11" r="0.5"/></svg></div>
-        <div>
-          <div class="p-meta"><span class="status s-app">Desktop app</span><span class="platform">Custom HUD software</span></div>
-          <h3>AB LIVE HUD</h3>
-          <p class="p-desc">A custom observer and broadcast HUD for esports productions, with camera control built in so your player cams follow the action automatically.</p>
-          <ul class="feat">
-            <li>CS2 observer HUD with live radar</li>
-            <li>Out-of-game and replay modes</li>
-            <li>vMix player-camera switching</li>
-            <li>ATEM M/E camera switching</li>
-            <li>Multi-game: Rocket League, Dota 2, Apex, PUBG Mobile</li>
-            <li>Custom-branded to your event</li>
-          </ul>
-        </div>
-        <div class="p-act">
-          <button class="btn primary sm" data-req="AB LIVE HUD" data-type="Access">Request access</button>
-        </div>
-      </article>
-
-      <article class="card product" id="gizsmart">
-        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg></div>
-        <div>
-          <div class="p-meta"><span class="status s-app">Windows app</span><span class="platform">Works with Gizmo</span></div>
-          <h3>AB LIVE GizSmart</h3>
-          <p class="p-desc">A Gizmo booking companion for gaming centres and LANs. It knows which games run on which rows of PCs, so when a row is booked or down, the games on offer update themselves.</p>
-          <ul class="feat">
-            <li>Linked to your Gizmo setup</li>
-            <li>Games mapped to PC rows (incl. multi-row titles)</li>
-            <li>Removes games when a row is unavailable</li>
-            <li>Live monitor output with your own layout</li>
-            <li>Custom background and available-games list</li>
-            <li>Windows .exe — modern and retro skins</li>
-          </ul>
-        </div>
-        <div class="p-act">
-          <button class="btn primary sm" data-req="AB LIVE GizSmart" data-type="Access">Request access</button>
-        </div>
-      </article>
-
       <article class="card product" id="sync-test">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v14M10 5v14M14 5v14M18 5v14"/></svg></div>
         <div>
@@ -533,7 +489,70 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
           <small>No login needed</small>
         </div>
       </article>
-
+      </div>
+    </div>
+    <div class="p-group" data-group="software">
+      <div class="g-head"><h3>Software</h3><span>Install on your own machine or server</span></div>
+      <div class="products">
+      <article class="card product" id="stream-server">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-dl">Server download</span><span class="platform">Self-hosted · Web portal</span></div>
+          <h3>AB LIVE Stream Server</h3>
+          <p class="p-desc">An RTMP &amp; SRT relay and encoding server with a web portal — the power of Wowza without the complexity. Take feeds in, record them, re-encode and push them wherever they need to go.</p>
+          <ul class="feat">
+            <li>RTMP and SRT ingest, relay &amp; restream</li>
+            <li>Live encoding and transcoding</li>
+            <li>SDI inputs via Blackmagic DeckLink or AJA</li>
+            <li>Record to local drives or a NAS (e.g. TrueNAS)</li>
+            <li>YouTube &amp; Twitch presets plus a public server list</li>
+            <li>Per-user access to redistributable streams</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE Stream Server" data-type="Download">Request download</button>
+          <small>Linux server install</small>
+        </div>
+      </article>
+      <article class="card product" id="hud">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 15h20M6 9h4M16 9h2"/><circle cx="17" cy="11" r="0.5"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-app">Desktop app</span><span class="platform">Custom HUD software</span></div>
+          <h3>AB LIVE HUD</h3>
+          <p class="p-desc">A custom observer and broadcast HUD for esports productions, with camera control built in so your player cams follow the action automatically.</p>
+          <ul class="feat">
+            <li>CS2 observer HUD with live radar</li>
+            <li>Out-of-game and replay modes</li>
+            <li>vMix player-camera switching</li>
+            <li>ATEM M/E camera switching</li>
+            <li>Multi-game: Rocket League, Dota 2, Apex, PUBG Mobile</li>
+            <li>Custom-branded to your event</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE HUD" data-type="Access">Request access</button>
+        </div>
+      </article>
+      <article class="card product" id="gizsmart">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg></div>
+        <div>
+          <div class="p-meta"><span class="status s-app">Windows app</span><span class="platform">Works with Gizmo</span></div>
+          <h3>AB LIVE GizSmart</h3>
+          <p class="p-desc">A Gizmo booking companion for gaming centres and LANs. It knows which games run on which rows of PCs, so when a row is booked or down, the games on offer update themselves.</p>
+          <ul class="feat">
+            <li>Linked to your Gizmo setup</li>
+            <li>Games mapped to PC rows (incl. multi-row titles)</li>
+            <li>Removes games when a row is unavailable</li>
+            <li>Live monitor output with your own layout</li>
+            <li>Custom background and available-games list</li>
+            <li>Windows .exe — modern and retro skins</li>
+          </ul>
+        </div>
+        <div class="p-act">
+          <button class="btn primary sm" data-req="AB LIVE GizSmart" data-type="Access">Request access</button>
+        </div>
+      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -663,6 +682,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
 mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+// app filter
+document.querySelectorAll('.f-btn').forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.f;
+  document.querySelectorAll('.f-btn').forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.p-group').forEach(g => g.hidden = !(f === 'all' || g.dataset.group === f));
+}));
 
 // request buttons preselect the form
 document.querySelectorAll('[data-req]').forEach(b => b.addEventListener('click', () => {
