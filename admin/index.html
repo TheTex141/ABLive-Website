@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06080C">
+<title>AB LIVE · Site Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306080C'/%3E%3Crect x='10' y='22' width='44' height='20' rx='4' fill='%23E3141F' transform='skewX(-8)'/%3E%3Ctext x='33' y='38' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-style='italic' font-size='15' fill='%23fff' text-anchor='middle'%3ELIVE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#06080C;--bg2:#0A0D12;--panel:#0E1117;--panel2:#141821;--raise:#1A1F29;
+  --line:#1E2025;--line2:#2A2E37;--text:#F2F2F2;--text2:#D9DADC;--muted:#A9ACB2;--dim:#8A8D93;
+  --accent:#E3141F;--good:#2BB673;--warn:#F2A93B;--info:#4C8DFF;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.5 var(--body);color:var(--text2);-webkit-font-smoothing:antialiased;padding-bottom:90px;
+  background:radial-gradient(1100px 700px at 85% -10%,rgba(46,98,180,.28),rgba(20,44,92,.12) 40%,transparent 70%),radial-gradient(900px 600px at -10% 110%,rgba(28,62,124,.22),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:var(--text)}
+h1,h2,h3{font-family:var(--display);color:var(--text);margin:0;letter-spacing:.02em;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(6,8,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.wordmark{display:flex;align-items:center;gap:14px;text-decoration:none}
+.wm-top{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:24px;line-height:1;color:#F2F2F2}
+.wm-live{padding:3px 7px 2px;border-radius:3px;background:var(--accent);color:#fff;font-style:italic;font-size:18px;line-height:1}
+.wm-sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-left:1px solid var(--line2);padding-left:14px}
+.conn{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.on{background:var(--good);box-shadow:0 0 8px rgba(43,182,115,.8)}
+main{padding:28px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--accent)}
+.card{background:linear-gradient(180deg,rgba(20,24,33,.92),rgba(14,17,23,.92));border:1px solid var(--line2);border-radius:10px;padding:22px;margin-bottom:18px}
+.card h2{font-size:26px;font-weight:800;margin-bottom:4px}
+.hint{color:var(--dim);font-size:14px;margin:0 0 16px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
+label{display:grid;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+input,textarea,select{font:15px/1.4 var(--body);background:var(--bg2);border:1px solid var(--line2);border-radius:6px;padding:10px 12px;width:100%;letter-spacing:0;text-transform:none;color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,20,31,.18)}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--raise);border-color:#3a3f4a}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#ff2430}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:12px}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:rgba(255,77,87,.5);color:#ff8a90}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.match{margin-top:14px;padding:12px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);font-size:14px;display:none}
+.match.show{display:block}
+.match.merge{border-color:rgba(76,141,255,.5);background:rgba(76,141,255,.07)}
+.match.new{border-color:rgba(43,182,115,.45);background:rgba(43,182,115,.06)}
+.match.same{border-color:rgba(242,169,59,.5);background:rgba(242,169,59,.07)}
+.match b{color:var(--text)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.warnbox{border:1px solid rgba(242,169,59,.5);background:rgba(242,169,59,.07);border-radius:8px;padding:12px 14px;margin-bottom:18px;display:none}
+.warnbox.show{display:block}
+.warnbox p{margin:0 0 8px}
+.dup{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}
+.list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.list-head input{max-width:280px}
+.entry{border:1px solid var(--line2);border-radius:8px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+.entry.flash{animation:flash 1.6s ease-out}
+@keyframes flash{from{box-shadow:0 0 0 2px var(--info)}to{box-shadow:0 0 0 2px transparent}}
+.e-head{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+.e-head:hover{background:var(--panel2)}
+.e-name{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.tag.card-t{color:var(--good);border-color:rgba(43,182,115,.4)}
+.tag.yr{color:var(--text2)}
+.tag.changed{color:var(--warn);border-color:rgba(242,169,59,.45)}
+.chev{color:var(--dim);font-family:var(--mono);width:14px;text-align:center}
+.e-body{padding:4px 14px 16px;border-top:1px solid var(--line);display:none}
+.entry.open .e-body{display:block}
+.entry.open .chev{transform:rotate(90deg)}
+.e-body .row{margin-top:12px}
+.years{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:4px 6px 4px 9px;border:1px solid var(--line2);border-radius:4px;background:var(--bg2);color:var(--text)}
+.chip button{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 2px;font-size:14px;line-height:1}
+.chip button:hover{color:var(--accent)}
+.years input{width:90px;padding:5px 8px;font-size:13px}
+.note{margin-top:12px;border-left:3px solid var(--info);background:rgba(76,141,255,.07);padding:10px 12px;border-radius:0 6px 6px 0;font-size:14px}
+.note b{color:var(--text)}
+.check{display:flex;gap:8px;align-items:center;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--text2)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.count{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,13,18,.96);border-top:1px solid var(--line2);backdrop-filter:blur(10px)}
+.savebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+#status{font-size:14px;color:var(--muted)}
+#status b{color:var(--text)}
+#status.ok{color:var(--good)}
+#status.err{color:#ff8a90}
+.token-help{font-size:13px;color:var(--dim);margin:10px 0 0}
+.token-help ol{margin:6px 0 0;padding-left:18px}
+.hide{display:none!important}
+@media (max-width:720px){.row{grid-template-columns:1fr}.wm-sub{display:none}.e-meta .tag:not(.yr){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="/"><span class="wm-top"><span>AB</span><span class="wm-live">LIVE</span></span><span class="wm-sub">Site admin</span></a>
+    <div class="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">Locked</span>
+      <button class="btn sm ghost hide" id="chpw">Change password</button>
+      <button class="btn sm ghost hide" id="disconnect">Lock</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- unlock -->
+  <section class="card hide" id="unlock" style="max-width:460px;margin:40px auto">
+    <div class="eyebrow">Locked</div>
+    <h2>Site admin</h2>
+    <p class="hint">Enter your admin password to edit your work and clients.</p>
+    <form id="unlock-form" class="row" style="--c:1">
+      <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" id="stay"> Stay unlocked on this device</label>
+      <div class="actions" style="margin-top:2px"><button class="btn primary" type="submit">Unlock</button></div>
+    </form>
+    <div class="match" id="unlock-msg"></div>
+    <p class="token-help"><a href="#" id="forgot">Forgot your password?</a> You can set a new one with a fresh GitHub token.</p>
+  </section>
+
+  <!-- setup -->
+  <section class="card hide" id="setup">
+    <div class="eyebrow">One-time setup</div>
+    <h2 id="setup-title">Set your admin password</h2>
+    <p class="hint">Paste a GitHub token once and choose a password. The token is encrypted with your password and stored with the site, so after this you only ever need the password, on any device.</p>
+    <form id="setup-form">
+      <div class="row" style="--c:1">
+        <label>GitHub access token<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label>New password<input id="pw1" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label>Confirm password<input id="pw2" type="password" autocomplete="new-password" minlength="10" required></label>
+      </div>
+      <p class="token-help">Use at least 10 characters. A long phrase is best, because the locked token is stored publicly with the site and the password is what protects it.</p>
+      <div class="actions"><button class="btn primary" type="submit">Save password &amp; unlock</button><button class="btn ghost hide" type="button" id="setup-cancel">Cancel</button></div>
+    </form>
+    <div class="match" id="setup-msg"></div>
+    <div class="token-help">
+      To make a token:
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
+        <li>Under <b>Repository access</b>, pick <b>Only select repositories</b> and choose <b>TheTex141/ABLive-Website</b>.</li>
+        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Set the expiry to as long as you're comfortable with, then generate it and paste it above.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div id="app" class="hide">
+    <!-- log a job -->
+    <section class="card">
+      <div class="eyebrow">Log a job</div>
+      <h2>Add work</h2>
+      <p class="hint">Type the client. If they're already on the site, the year is added to their existing entry so you never get duplicates.</p>
+      <div class="row" style="--c:3">
+        <label>Client<input id="j-client" list="client-list" placeholder="e.g. Esports World Cup"></label>
+        <label>Year<input id="j-year" type="number" min="2000" max="2100" step="1"></label>
+        <label><span>Role <span style="text-transform:none;letter-spacing:0">(optional)</span></span><input id="j-role" placeholder="e.g. XPression GFX operator"></label>
+      </div>
+      <div class="row" style="--c:1;margin-top:12px">
+        <label><span>What you did <span style="text-transform:none;letter-spacing:0">(optional notes for the bio)</span></span><textarea id="j-note" placeholder="e.g. Back for a second year, now leading graphics integration across both arenas."></textarea></label>
+      </div>
+      <datalist id="client-list"></datalist>
+      <div class="match" id="j-match"></div>
+      <div class="actions"><button class="btn primary" id="j-add" disabled>Add to site</button><button class="btn ghost" id="j-clear">Clear</button></div>
+    </section>
+
+    <div class="warnbox" id="dups"></div>
+
+    <!-- list -->
+    <section>
+      <div class="list-head">
+        <div><div class="eyebrow">Your clients</div><h2 style="font-size:26px">Work &amp; clients</h2></div>
+        <input id="search" type="search" placeholder="Search clients…">
+      </div>
+      <p class="hint">Entries with <span class="tag card-t">Work card</span> show in "On the credits" with their bio. Every entry's name shows in the Clients grid. Use the arrows to change the order.</p>
+      <div id="list"></div>
+      <div class="actions"><button class="btn" id="add-blank">+ Add a client by hand</button></div>
+    </section>
+  </div>
+</main>
+
+<div class="savebar hide" id="savebar">
+  <div class="wrap">
+    <span id="status">No changes</span>
+    <div class="actions" style="margin:0">
+      <a class="btn ghost" href="/#work" target="_blank" rel="noopener">View site</a>
+      <button class="btn" id="download">Download backup</button>
+      <button class="btn" id="revert" disabled>Undo all</button>
+      <button class="btn primary" id="save" disabled>Save to site</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const OWNER = 'TheTex141', REPO = 'ABLive-Website', PATH = 'data/work.json', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const slug = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'client';
+const splitList = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+const uniq = (arr, key = x => String(x).toLowerCase()) => { const s = new Set(); return arr.filter(x => { const k = key(x); if (s.has(k)) return false; s.add(k); return true; }); };
+const mergeRoles = (a, b) => uniq([...String(a || '').split('·'), ...String(b || '').split('·')].map(x => x.trim()).filter(Boolean)).join(' · ');
+const sortYears = ys => uniq(ys.map(Number).filter(n => n > 1990 && n < 2200)).sort((a, b) => a - b);
+
+let token = '', sha = null; const demo = false;
+let data = { version: 1, clients: [] }, saved = '', open = new Set(), notes = {};
+const store = { get: k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch { return null; } },
+  set: (k, v, keep) => { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch {} },
+  del: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch {} } };
+
+// ---------- UTF-8 safe base64
+const b64enc = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+// ---------- GitHub
+async function gh(method, body) {
+  const r = await fetch(API + (method === 'GET' ? `?ref=${BRANCH}&t=${Date.now()}` : ''), {
+    method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || `GitHub error ${r.status}`); e.status = r.status; throw e; }
+  return j;
+}
+async function loadRemote() {
+  const j = await gh('GET');
+  sha = j.sha;
+  return JSON.parse(b64dec(j.content));
+}
+async function loadPublic() {
+  const r = await fetch('../data/work.json?t=' + Date.now());
+  if (!r.ok) throw new Error('Could not load the site data');
+  return r.json();
+}
+
+function setData(d) {
+  data = { version: 1, ...d, clients: (d.clients || []).map(c => ({ id: c.id || slug(c.name), name: c.name || '', grid: c.grid && c.grid.length ? c.grid : [c.name || ''],
+    aliases: c.aliases || [], role: c.role || '', years: sortYears(c.years || []), bio: c.bio || '', card: !!c.card })) };
+  saved = JSON.stringify(data); notes = {};
+  render(); refreshSave();
+}
+
+// ---------- lock: the token is AES-GCM encrypted with a key derived from your password (PBKDF2-SHA256)
+const LOCK_PATH = 'admin/lock.json', ITER = 600000;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const toB64 = u8 => { let s = ''; u8.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+const fromB64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function deriveKey(pw, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function lockToken(tok, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pw, salt, ITER), enc.encode(tok)));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: toB64(salt), iv: toB64(iv), data: toB64(ct) };
+}
+async function unlockToken(lock, pw) {
+  const key = await deriveKey(pw, fromB64(lock.salt), lock.iter || ITER);
+  return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, key, fromB64(lock.data)));
+}
+async function putFile(path, text, message) {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
+  const h = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const cur = await fetch(`${url}?ref=${BRANCH}&t=${Date.now()}`, { headers: h });
+  const old = cur.ok ? (await cur.json()).sha : undefined;
+  const r = await fetch(url, { method: 'PUT', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify({ message, content: b64enc(text), branch: BRANCH, ...(old ? { sha: old } : {}) }) });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || `GitHub error ${r.status}`); e.status = r.status; throw e; }
+}
+let lock = null;
+const show = id => ['#unlock', '#setup', '#app', '#savebar'].forEach(s => $(s).classList.toggle('hide', !id.includes(s)));
+const msg = (sel, text, cls = 'same') => { const el = $(sel); el.className = text ? `match show ${cls}` : 'match'; el.textContent = text || ''; };
+const ghError = e => e.status === 401 ? 'GitHub refused that token. Check you copied all of it and that it hasn\'t expired.' :
+  e.status === 404 || e.status === 403 ? 'That token can\'t reach TheTex141/ABLive-Website. Give it access to that repo with Contents: Read and write.' : 'GitHub error: ' + e.message;
+
+async function openEditor() {
+  setData(await loadRemote());
+  show(['#app', '#savebar']);
+  $('#conn-dot').classList.add('on'); $('#conn-text').textContent = 'Unlocked';
+  $('#disconnect').classList.remove('hide'); $('#chpw').classList.remove('hide');
+  setStatus('Unlocked. No changes yet.');
+}
+$('#unlock-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = e.submitter || $('#unlock-form button'); btn.disabled = true; msg('#unlock-msg', 'Unlocking…', 'merge');
+  try { token = await unlockToken(lock, $('#pw').value); }
+  catch { btn.disabled = false; msg('#unlock-msg', 'Wrong password.'); $('#pw').select(); return; }
+  try {
+    await openEditor();
+    store.set('ablive-admin-session', token, $('#stay').checked);
+    $('#pw').value = ''; msg('#unlock-msg', '');
+  } catch (err) { msg('#unlock-msg', ghError(err) + ' If the token has expired, use "Forgot your password?" to set up a new one.'); }
+  btn.disabled = false;
+});
+function openSetup(reset) {
+  show(['#setup']);
+  $('#setup-title').textContent = reset ? 'Set a new password' : 'Set your admin password';
+  $('#setup-cancel').classList.toggle('hide', !lock);
+  $('#token').value = token && reset === 'change' ? token : '';
+  $('#token').closest('.row').classList.toggle('hide', reset === 'change');
+  $('#token').required = reset !== 'change';
+  ['#pw1', '#pw2'].forEach(s => $(s).value = ''); msg('#setup-msg', '');
+}
+$('#forgot').onclick = e => { e.preventDefault(); openSetup('reset'); };
+$('#setup-cancel').onclick = () => { if (token && !$('#app').dataset.locked) { show(['#app', '#savebar']); } else show(['#unlock']); };
+$('#chpw').onclick = () => { if (dirty()) { setStatus('Save or undo your changes before changing the password.', 'err'); return; } openSetup('change'); };
+$('#setup-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw1 = $('#pw1').value, pw2 = $('#pw2').value;
+  if (pw1.length < 10) return msg('#setup-msg', 'Use at least 10 characters.');
+  if (pw1 !== pw2) return msg('#setup-msg', 'The two passwords don\'t match.');
+  const btn = e.submitter || $('#setup-form button'); btn.disabled = true;
+  if (!$('#token').closest('.row').classList.contains('hide')) token = $('#token').value.trim();
+  msg('#setup-msg', 'Checking the token and saving…', 'merge');
+  try {
+    await loadRemote();
+    lock = await lockToken(token, pw1);
+    await putFile(LOCK_PATH, JSON.stringify(lock, null, 2) + '\n', 'Set site admin password');
+    store.set('ablive-admin-session', token, false);
+    await openEditor();
+    setStatus('Password saved. Next time you only need the password.', 'ok');
+  } catch (err) { msg('#setup-msg', ghError(err)); }
+  btn.disabled = false;
+});
+$('#disconnect').onclick = () => {
+  if (dirty() && !window.confirm('You have unsaved changes. Lock anyway?')) return;
+  store.del('ablive-admin-session'); token = ''; location.reload();
+};
+
+// ---------- matching
+function keysOf(c) { return uniq([c.name, ...(c.grid || []), ...(c.aliases || [])].map(norm).filter(Boolean), x => x); }
+function findMatch(name) {
+  const k = norm(name); if (!k) return null;
+  return data.clients.find(c => keysOf(c).includes(k)) || null;
+}
+function similar(name) {
+  const k = norm(name); if (k.length < 3) return [];
+  return data.clients.filter(c => keysOf(c).some(x => x.length >= 3 && (x.includes(k) || k.includes(x)))).slice(0, 4);
+}
+function score(c) { return (JSON.parse(saved).clients.some(x => x.id === c.id) ? 4 : 0) + (c.card ? 2 : 0) + (c.years.length ? 1 : 0); }
+function duplicates() {
+  const out = [], cl = data.clients;
+  for (let i = 0; i < cl.length; i++) for (let j = i + 1; j < cl.length; j++) {
+    const a = keysOf(cl[i]), b = keysOf(cl[j]);
+    if (a.some(x => b.includes(x))) out.push([cl[i], cl[j]]);
+  }
+  return out;
+}
+function mergeInto(a, b) {
+  a.years = sortYears([...a.years, ...b.years]);
+  a.role = mergeRoles(a.role, b.role);
+  if (b.bio && !a.bio.includes(b.bio)) a.bio = (a.bio ? a.bio.trim() + ' ' : '') + b.bio.trim();
+  a.grid = uniq([...a.grid, ...b.grid]);
+  a.aliases = uniq([...a.aliases, b.name, ...b.aliases].filter(x => norm(x) !== norm(a.name)));
+  a.card = a.card || b.card;
+  data.clients = data.clients.filter(c => c !== b);
+}
+
+// ---------- log a job
+$('#j-year').value = new Date().getFullYear();
+function jobState() {
+  const name = $('#j-client').value.trim(), year = Number($('#j-year').value);
+  const m = findMatch(name);
+  return { name, year, m, role: $('#j-role').value.trim(), note: $('#j-note').value.trim() };
+}
+function updateMatch() {
+  const { name, year, m } = jobState(), box = $('#j-match');
+  $('#j-add').disabled = !name;
+  if (!name) { box.className = 'match'; return; }
+  if (m) {
+    const has = m.years.includes(year);
+    box.className = 'match show ' + (has ? 'same' : 'merge');
+    box.innerHTML = `Already on the site as <b>${esc(m.name)}</b>${m.years.length ? ` (${esc(m.years.join(', '))})` : ''}. ` +
+      (has ? `${year} is already on this entry, so adding will just open it so you can update the bio.` :
+             `Adding puts <b>${year || 'the year'}</b> on that same entry and opens its bio so you can update it. No new card is made.`);
+  } else {
+    const s = similar(name);
+    box.className = 'match show new';
+    box.innerHTML = `<b>New client.</b> Adding makes a new entry for ${esc(name)}.` +
+      (s.length ? `<div>Did you mean one of these?</div><div class="sugg">${s.map(c => `<button class="btn sm" data-pick="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>` : '');
+  }
+}
+['#j-client', '#j-year'].forEach(s => $(s).addEventListener('input', updateMatch));
+$('#j-match').addEventListener('click', e => { const id = e.target.dataset.pick; if (!id) return; $('#j-client').value = data.clients.find(c => c.id === id).name; updateMatch(); });
+$('#j-clear').onclick = () => { ['#j-client', '#j-role', '#j-note'].forEach(s => $(s).value = ''); $('#j-year').value = new Date().getFullYear(); updateMatch(); };
+$('#j-add').onclick = () => {
+  const { name, year, m, role, note } = jobState();
+  if (!name) return;
+  let target = m;
+  if (target) {
+    if (year) target.years = sortYears([...target.years, year]);
+    if (role) target.role = mergeRoles(target.role, role);
+  } else {
+    let id = slug(name); while (data.clients.some(c => c.id === id)) id += '-2';
+    target = { id, name, grid: [name], aliases: [], role, years: year ? [year] : [], bio: note, card: !!note };
+    data.clients.unshift(target);
+  }
+  if (note && m) notes[target.id] = note;
+  open.add(target.id);
+  $('#j-clear').click();
+  render(); refreshSave();
+  const el = document.querySelector(`[data-id="${CSS.escape(target.id)}"]`);
+  if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.querySelector('[data-f=bio]')?.focus({ preventScroll: true }), 400); }
+};
+
+// ---------- list
+function changed(c) {
+  const before = JSON.parse(saved).clients.find(x => x.id === c.id);
+  return !before || JSON.stringify(before) !== JSON.stringify(c);
+}
+function headHTML(c) {
+  return `<span class="chev">›</span>
+    <span class="e-name">${esc(c.name || 'Untitled')}</span>
+    <span class="e-meta">
+      ${changed(c) ? '<span class="tag changed">Unsaved</span>' : ''}
+      ${c.years.length ? `<span class="tag yr">${esc(c.years.join(' · '))}</span>` : ''}
+      ${c.card ? '<span class="tag card-t">Work card</span>' : '<span class="tag">Clients grid</span>'}
+    </span>`;
+}
+function entryHTML(c, i) {
+  const isOpen = open.has(c.id);
+  return `<div class="entry${isOpen ? ' open' : ''}" data-id="${esc(c.id)}">
+  <div class="e-head" data-act="toggle">${headHTML(c)}</div>
+  <div class="e-body">
+    ${notes[c.id] ? `<div class="note"><b>Your notes for this job:</b> ${esc(notes[c.id])}<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="append">Add notes to bio</button><button class="btn sm ghost" data-act="dismiss">Dismiss</button></div></div>` : ''}
+    <div class="row">
+      <label>Client name (card title)<input data-f="name" value="${esc(c.name)}"></label>
+      <label>Role<input data-f="role" value="${esc(c.role)}" placeholder="e.g. Lead Engineer · TD"></label>
+    </div>
+    <div class="row" style="--c:1"><label>Years
+      <div class="years">${c.years.map(y => `<span class="chip">${y}<button title="Remove ${y}" data-act="rmyear" data-y="${y}">×</button></span>`).join('')}
+        <input type="number" min="2000" max="2100" placeholder="Add year" data-act="addyear"></div></label></div>
+    <div class="row" style="--c:1"><label>Bio<textarea data-f="bio" placeholder="What you did for this client, across all years.">${esc(c.bio)}</textarea><span class="count">${c.bio.length} characters</span></label></div>
+    <div class="row">
+      <label><span>Name(s) in the Clients grid <span style="text-transform:none;letter-spacing:0">(comma separated)</span></span><input data-f="grid" value="${esc(c.grid.join(', '))}"></label>
+      <label><span>Also known as <span style="text-transform:none;letter-spacing:0">(helps catch duplicates)</span></span><input data-f="aliases" value="${esc(c.aliases.join(', '))}" placeholder="e.g. EWC"></label>
+    </div>
+    <div class="actions">
+      <label class="check"><input type="checkbox" data-f="card" ${c.card ? 'checked' : ''}> Show as a work card</label>
+      <span style="flex:1"></span>
+      <button class="btn sm" data-act="up" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button>
+      <button class="btn sm" data-act="down" ${i === data.clients.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
+      <button class="btn sm danger" data-act="delete">Delete</button>
+    </div>
+  </div></div>`;
+}
+function render() {
+  const q = norm($('#search').value);
+  $('#list').innerHTML = data.clients.map((c, i) => (!q || keysOf(c).some(k => k.includes(q))) ? entryHTML(c, i) : '').join('') ||
+    '<p class="hint">No clients match that search.</p>';
+  renderAux();
+}
+function renderAux() {
+  $('#client-list').innerHTML = data.clients.flatMap(c => [c.name, ...c.aliases]).map(n => `<option value="${esc(n)}">`).join('');
+  const d = duplicates(), box = $('#dups');
+  box.classList.toggle('show', d.length > 0);
+  const html = d.length ? `<p><b>Possible duplicates.</b> These entries share a name or nickname, so they'd show twice on the site.</p>` +
+    d.map(pair => pair.sort((x, y) => score(y) - score(x))).map(([a, b]) => `<div class="dup"><span>${esc(a.name)} and ${esc(b.name)}</span><button class="btn sm" data-merge="${esc(a.id)}|${esc(b.id)}">Merge into ${esc(a.name)}</button>${b.name ? `<button class="btn sm ghost" data-merge="${esc(b.id)}|${esc(a.id)}">Keep ${esc(b.name)}</button>` : ''}</div>`).join('') : '';
+  if (box.innerHTML !== html) box.innerHTML = html;
+  updateMatch();
+}
+$('#search').addEventListener('input', render);
+$('#dups').addEventListener('click', e => {
+  const v = e.target.dataset.merge; if (!v) return;
+  const [ia, ib] = v.split('|'); const a = data.clients.find(c => c.id === ia), b = data.clients.find(c => c.id === ib);
+  if (a && b) { mergeInto(a, b); open.add(a.id); render(); refreshSave(); }
+});
+const entryOf = el => { const e = el.closest('.entry'); return e && data.clients.find(c => c.id === e.dataset.id); };
+$('#list').addEventListener('input', e => {
+  const c = entryOf(e.target), f = e.target.dataset.f; if (!c || !f) return;
+  if (f === 'grid' || f === 'aliases') c[f] = splitList(e.target.value);
+  else if (f === 'card') c.card = e.target.checked;
+  else c[f] = e.target.value;
+  if (f === 'bio') { const n = e.target.parentElement.querySelector('.count'); if (n) n.textContent = `${c.bio.length} characters`; }
+  if (f === 'name') e.target.closest('.entry').querySelector('.e-name').textContent = c.name || 'Untitled';
+  refreshSave();
+});
+$('#list').addEventListener('change', e => {
+  const c = entryOf(e.target); if (!c) return;
+  if (e.target.dataset.f === 'grid' && !c.grid.length) c.grid = [c.name];
+  if (e.target.dataset.act === 'addyear') return addYear(c, e.target);
+  const head = e.target.closest('.entry')?.querySelector('.e-head');
+  if (head) { const h = headHTML(c); if (head.innerHTML !== h) head.innerHTML = h; }
+  renderAux();
+});
+$('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.act === 'addyear') { e.preventDefault(); addYear(entryOf(e.target), e.target); } });
+function addYear(c, input) { const y = Number(input.value); if (y) { c.years = sortYears([...c.years, y]); render(); refreshSave(); document.querySelector(`[data-id="${CSS.escape(c.id)}"] [data-act=addyear]`)?.focus(); } }
+$('#list').addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]'); if (!btn) return;
+  const act = btn.dataset.act, c = entryOf(btn); if (!c) return;
+  const i = data.clients.indexOf(c);
+  if (act === 'toggle') { open.has(c.id) ? open.delete(c.id) : open.add(c.id); btn.closest('.entry').classList.toggle('open'); return; }
+  if (act === 'addyear') return;
+  if (act === 'rmyear') { e.preventDefault(); c.years = c.years.filter(y => y !== Number(btn.dataset.y)); }
+  if (act === 'up' && i > 0) [data.clients[i - 1], data.clients[i]] = [data.clients[i], data.clients[i - 1]];
+  if (act === 'down' && i < data.clients.length - 1) [data.clients[i + 1], data.clients[i]] = [data.clients[i], data.clients[i + 1]];
+  if (act === 'append') { c.bio = (c.bio.trim() ? c.bio.trim() + ' ' : '') + notes[c.id]; delete notes[c.id]; c.card = c.card || !!c.bio; }
+  if (act === 'dismiss') delete notes[c.id];
+  if (act === 'delete') {
+    if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'Click again to delete'; setTimeout(() => { if (btn.isConnected) { btn.dataset.sure = ''; btn.textContent = 'Delete'; } }, 4000); return; }
+    data.clients.splice(i, 1); open.delete(c.id);
+  }
+  render(); refreshSave();
+});
+$('#add-blank').onclick = () => {
+  let id = 'new-client'; while (data.clients.some(c => c.id === id)) id += '-2';
+  data.clients.unshift({ id, name: 'New client', grid: ['New client'], aliases: [], role: '', years: [], bio: '', card: false });
+  open.add(id); $('#search').value = ''; render(); refreshSave();
+  document.querySelector(`[data-id="${id}"] [data-f=name]`)?.select();
+};
+
+// ---------- save
+const dirty = () => JSON.stringify(data) !== saved;
+function setStatus(html, cls = '') { const s = $('#status'); s.className = cls; s.innerHTML = html; }
+function refreshSave() {
+  const d = dirty();
+  $('#save').disabled = !d || demo; $('#revert').disabled = !d;
+  if (d) {
+    const before = JSON.parse(saved).clients, n = data.clients.filter(changed).length + before.filter(b => !data.clients.some(c => c.id === b.id)).length;
+    setStatus(demo ? `<b>${n}</b> change${n === 1 ? '' : 's'} (preview only, connect a token to save)` : `<b>${n}</b> unsaved change${n === 1 ? '' : 's'}`);
+  } else if (!$('#status').classList.contains('ok')) setStatus(demo ? 'Preview only, nothing saves' : 'No changes');
+}
+function clean() {
+  data.clients.forEach(c => { c.name = c.name.trim(); c.role = c.role.trim(); c.bio = c.bio.trim(); c.grid = uniq(c.grid.length ? c.grid : [c.name]); c.aliases = uniq(c.aliases); });
+  data.clients = data.clients.filter(c => c.name);
+}
+$('#save').onclick = async () => {
+  clean();
+  const d = duplicates();
+  if (d.length && !window.confirm(`${d.length} possible duplicate${d.length > 1 ? 's are' : ' is'} still listed. Save anyway?`)) return;
+  $('#save').disabled = true; setStatus('Saving…');
+  const body = JSON.stringify(data, null, 2) + '\n';
+  try {
+    const r = await gh('PUT', { message: 'Update work & clients from site admin', content: b64enc(body), sha, branch: BRANCH });
+    sha = r.content.sha; saved = JSON.stringify(data); notes = {};
+    render();
+    setStatus(`Saved. ablive.tech will update in about a minute. <a href="${esc(r.commit.html_url)}" target="_blank" rel="noopener">View change</a>`, 'ok');
+  } catch (e) {
+    if (e.status === 409 || e.status === 422) setStatus('The site data changed somewhere else since you opened this page. Download a backup, then reload to get the latest.', 'err');
+    else if (e.status === 401 || e.status === 403) setStatus('GitHub refused the save. The token may have expired or not have write access to Contents.', 'err');
+    else setStatus('Save failed: ' + esc(e.message), 'err');
+  }
+  refreshSave();
+};
+$('#revert').onclick = () => { if (window.confirm('Undo all unsaved changes?')) { setData(JSON.parse(saved)); setStatus('Changes undone.'); } };
+$('#download').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = `ablive-work-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+window.addEventListener('beforeunload', e => { if (dirty() && !demo) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- start
+(async () => {
+  try { const r = await fetch('lock.json?t=' + Date.now(), { cache: 'no-store' }); lock = r.ok ? await r.json() : null; } catch { lock = null; }
+  const t = store.get('ablive-admin-session');
+  if (t) { token = t; try { await openEditor(); return; } catch { store.del('ablive-admin-session'); token = ''; } }
+  if (lock) { show(['#unlock']); $('#pw').focus(); } else openSetup();
+})();
+}
+</script>
+</body>
+</html>

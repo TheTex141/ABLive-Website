@@ -162,6 +162,7 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 
 /* work */
 .work .card h3{font-size:24px}
+.w-years{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text2);border:1px solid var(--line2);border-radius:3px;padding:2px 7px;margin-bottom:12px}
 .w-role{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 
 /* app filter */
@@ -311,20 +312,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
       <div><div class="eyebrow">Selected work</div><h2>On the credits</h2></div>
       <p>Some recent shows and the roles I played on them.</p>
     </div>
-    <div class="grid g3 work">
-      <div class="card"><span class="w-role">Broadcast Engineering · GFX · Vision mixing</span><h3>The Yogscast</h3><p>Broadcast video and audio, systems design and integration. On Camp Yog I designed the broadcast graphics and ran the technical side of the two-week show. On Jingle Jam I was studio engineer and vision mixer across two galleries.</p></div>
-      <div class="card"><span class="w-role">XPression GFX operator &amp; integrator</span><h3>Esports World Cup</h3><p>I ran all the broadcast graphics and some of the in-arena graphics over six weeks, keeping updates and new custom graphics integrated and working.</p></div>
-      <div class="card"><span class="w-role">Lead Engineer · Engineer-in-charge</span><h3>ESL / DreamHack</h3><p>I was Lead Engineer on the IEM Kraków B-stream and engineer on the DreamLeague S28 and S29 A-stream and ESL One Birmingham. Each time I stepped up to engineer-in-charge.</p></div>
-      <div class="card"><span class="w-role">Solo Engineer</span><h3>ESPN × MVP Boxing</h3><p>The world feed for MVP's women's boxing event in London. I rigged a full flyaway gallery and remote camera positions in 24 hours, then took it all down after the show.</p></div>
-      <div class="card"><span class="w-role">XPression integrator &amp; operator</span><h3>Tottenham Hotspur FC</h3><p>I control the stadium graphics at Premier League home fixtures.</p></div>
-      <div class="card"><span class="w-role">Vision &amp; Broadcast Engineer</span><h3>NEP UK</h3><p>Premier League, Champions League, FA Cup and other studio programmes.</p></div>
-      <div class="card"><span class="w-role">PM · TD · Director · GFX</span><h3>Red Bull</h3><p>League of Their Own (XPression for the arena and broadcast), Campus Clutch (project manager and TD), the Insomnia 70 stage (500+ competitors, 8,000+ live viewers) and Home Ground (director and replay operator).</p></div>
-      <div class="card"><span class="w-role">Technical Director · Broadcast Director</span><h3>Riot Games</h3><p>I was TD on the VCT EMEA 2023 multi-language broadcast, and director and project manager on the eight-week Balkan rebroadcast of VCT EMEA.</p></div>
-      <div class="card"><span class="w-role">Broadcast Engineer · TD</span><h3>EA &amp; Respawn</h3><p>The Apex Legends Community Cup and Nessie Cup. I built 9-PC and 6-PC observer setups, then ran graphics plus camera and game switching live.</p></div>
-      <div class="card"><span class="w-role">Studio design &amp; integration</span><h3>Endpoint</h3><p>I designed and built a full production studio for in-person and remote streams, in a room that also serves as an MCR and a bootcamp.</p></div>
-      <div class="card"><span class="w-role">Broadcast support · Producer</span><h3>Meta &amp; Microsoft</h3><p>Through EPICLAN Services, I ran internal broadcasts for Meta staff worldwide with live captions, and produced Microsoft's partner conference.</p></div>
-      <div class="card"><span class="w-role">LED &amp; replay playout</span><h3>Pokémon EUIC</h3><p>I managed the LED panels and created and played out replays for the video game stage at ExCeL London.</p></div>
-    </div>
+    <div class="grid g3 work" id="work-grid" aria-live="polite"></div>
   </div>
 </section>
 
@@ -335,32 +323,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
       <div><div class="eyebrow">Credits</div><h2>Clients</h2></div>
       <p>A selection of the brands, broadcasters, leagues and events I've worked with.</p>
     </div>
-    <div class="clients">
-      <div class="client">The Yogscast</div>
-      <div class="client">Esports World Cup</div>
-      <div class="client">ESL / DreamHack</div>
-      <div class="client">ESPN</div>
-      <div class="client">Tottenham Hotspur FC</div>
-      <div class="client">NEP UK</div>
-      <div class="client">Red Bull Gaming</div>
-      <div class="client">Riot Games</div>
-      <div class="client">EA &amp; Respawn</div>
-      <div class="client">Epic Games</div>
-      <div class="client">Meta</div>
-      <div class="client">Microsoft</div>
-      <div class="client">BLAST</div>
-      <div class="client">Logitech</div>
-      <div class="client">Lenovo Legion</div>
-      <div class="client">Pokémon EUIC</div>
-      <div class="client">Konami</div>
-      <div class="client">VCT EMEA</div>
-      <div class="client">Malta Cyber Series 7</div>
-      <div class="client">Gaming Malta</div>
-      <div class="client">Tradeit</div>
-      <div class="client">EPICLAN Services</div>
-      <div class="client">Endpoint</div>
-      <div class="client">ProjektGAP</div>
-    </div>
+    <div class="clients" id="client-grid"></div>
   </div>
 </section>
 
@@ -654,6 +617,23 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
 mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+// selected work + clients, from data/work.json (edited at /admin)
+{
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const yrs = ys => [...new Set(ys || [])].sort((a, b) => a - b).join(' · ');
+  fetch('data/work.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+    const list = d.clients || [];
+    document.getElementById('work-grid').innerHTML = list.filter(c => c.card && c.bio).map(c =>
+      `<div class="card"><span class="w-role">${esc(c.role)}</span><h3>${esc(c.name)}</h3>` +
+      (c.years && c.years.length ? `<span class="w-years">${esc(yrs(c.years))}</span>` : '') +
+      `<p>${esc(c.bio)}</p></div>`).join('');
+    const seen = new Set();
+    document.getElementById('client-grid').innerHTML = list.flatMap(c => (c.grid && c.grid.length ? c.grid : [c.name]))
+      .filter(n => { const k = n.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(n => `<div class="client">${esc(n)}</div>`).join('');
+  }).catch(() => {});
+}
 
 // app filter
 document.querySelectorAll('.f-btn').forEach(btn => btn.addEventListener('click', () => {
