@@ -60,7 +60,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(6,8,12,.82);backdrop-fil
 .eyebrow::before{content:"";width:18px;height:2px;background:var(--accent)}
 
 /* hero */
-.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.hero{padding:88px 0 72px;position:relative;overflow:hidden;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.5) brightness(.7) contrast(1.05);transform:scale(1.04)}
+.hero-bg img.on{opacity:1;animation:drift 14s ease-out forwards}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(6,8,12,.85) 0%,rgba(6,8,12,.55) 40%,rgba(6,8,12,.1) 75%,rgba(6,8,12,0) 100%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(6,8,12,0) 30%),
+    linear-gradient(180deg,rgba(6,8,12,.6) 0%,rgba(6,8,12,0) 20%),
+    rgba(10,22,50,var(--tint,.78))}
+.hero-bg:empty::after{display:none}
+@media (max-width:980px){.hero-bg::after{background:linear-gradient(180deg,rgba(6,8,12,.5),rgba(6,8,12,.7) 60%,var(--bg)),rgba(10,22,50,var(--tint,.78))}}
 .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
 .hero-top{display:flex;gap:24px;align-items:center;margin-bottom:28px}
 .tc{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
@@ -243,6 +255,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);fon
 <main id="top">
 <!-- HERO -->
 <div class="hero">
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
       <div class="hero-top">
@@ -617,6 +630,26 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
 mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+// hero photos, from data/hero.json (edited at /admin)
+{
+  const bg = document.getElementById('hero-bg');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  fetch('data/hero.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+    const photos = (d.photos || []).filter(p => p && p.src);
+    if (!photos.length) return;
+    bg.style.setProperty('--tint', Math.min(95, Math.max(40, Number(d.tint) || 78)) / 100);
+    const imgs = photos.map((p, i) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = p.src; bg.appendChild(im); return im; });
+    let n = 0; const first = imgs[0];
+    const start = () => first.classList.add('on');
+    first.complete ? start() : first.addEventListener('load', start, {once: true});
+    if (imgs.length > 1 && !still) setInterval(() => {
+      const next = imgs[(n + 1) % imgs.length];
+      if (!next.complete) { next.loading = 'eager'; return; }
+      imgs[n].classList.remove('on'); n = (n + 1) % imgs.length; void next.offsetWidth; next.classList.add('on');
+    }, Math.max(4, Number(d.interval) || 7) * 1000);
+  }).catch(() => {});
+}
 
 // selected work + clients, from data/work.json (edited at /admin)
 {

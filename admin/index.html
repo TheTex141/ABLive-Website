@@ -103,6 +103,15 @@ textarea{min-height:96px;resize:vertical}
 #status.err{color:#ff8a90}
 .token-help{font-size:13px;color:var(--dim);margin:10px 0 0}
 .token-help ol{margin:6px 0 0;padding-left:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.photo{position:relative;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg2);aspect-ratio:16/9}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.5) brightness(.7) contrast(1.05)}
+.photo .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,12,.85),rgba(6,8,12,.1) 75%,transparent),rgba(10,22,50,var(--t,.78))}
+.photo .ctl{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:4px;justify-content:flex-end}
+.photo .ctl .btn{min-height:28px;padding:2px 8px;background:rgba(10,13,18,.85)}
+.photo .num{position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:3px}
+.photo.pending{outline:2px solid var(--warn)}
+.photos:empty::before{content:"No photos yet. The homepage shows the plain dark background.";color:var(--dim);font-size:14px;grid-column:1/-1}
 .hide{display:none!important}
 @media (max-width:720px){.row{grid-template-columns:1fr}.wm-sub{display:none}.e-meta .tag:not(.yr){display:none}}
 </style>
@@ -161,6 +170,20 @@ textarea{min-height:96px;resize:vertical}
   </section>
 
   <div id="app" class="hide">
+    <!-- hero photos -->
+    <section class="card" id="hero-card">
+      <div class="eyebrow">Homepage</div>
+      <h2>Hero photos</h2>
+      <p class="hint">These fade slowly behind the top of your homepage, under a dark blue tint so the text stays readable. Landscape photos work best. Uploads are resized automatically.</p>
+      <div class="photos" id="photos"></div>
+      <div class="row" style="--c:3;margin-top:14px;align-items:end">
+        <label>Add photos<input type="file" id="ph-file" accept="image/*" multiple></label>
+        <label>Tint strength <span style="text-transform:none;letter-spacing:0" id="tint-val"></span><input type="range" id="ph-tint" min="40" max="95" step="1"></label>
+        <label>Change photo every<select id="ph-int"><option value="5">5 seconds</option><option value="7">7 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></label>
+      </div>
+      <div class="actions"><button class="btn primary" id="ph-save" disabled>Save photos</button><span id="ph-status" class="hint" style="margin:0"></span></div>
+    </section>
+
     <!-- log a job -->
     <section class="card">
       <div class="eyebrow">Log a job</div>
@@ -290,6 +313,7 @@ const ghError = e => e.status === 401 ? 'GitHub refused that token. Check you co
 
 async function openEditor() {
   setData(await loadRemote());
+  await loadHero();
   show(['#app', '#savebar']);
   $('#conn-dot').classList.add('on'); $('#conn-text').textContent = 'Unlocked';
   $('#disconnect').classList.remove('hide'); $('#chpw').classList.remove('hide');
@@ -343,6 +367,90 @@ $('#setup-form').addEventListener('submit', async e => {
 $('#disconnect').onclick = () => {
   if (dirty() && !window.confirm('You have unsaved changes. Lock anyway?')) return;
   store.del('ablive-admin-session'); token = ''; location.reload();
+};
+
+// ---------- hero photos (data/hero.json + images/hero/*.jpg)
+const HERO_PATH = 'data/hero.json';
+let hero = { interval: 7, tint: 78, photos: [] }, heroSaved = '', heroSha = null, previews = {};
+const heroDirty = () => JSON.stringify(hero) !== heroSaved;
+async function ghReq(method, path, body) {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}` + (method === 'GET' ? `?ref=${BRANCH}&t=${Date.now()}` : '');
+  const r = await fetch(url, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || `GitHub error ${r.status}`); e.status = r.status; throw e; }
+  return j;
+}
+async function loadHero() {
+  try { const j = await ghReq('GET', HERO_PATH); heroSha = j.sha; hero = { interval: 7, tint: 78, photos: [], ...JSON.parse(b64dec(j.content)) }; }
+  catch (e) { if (e.status !== 404) throw e; heroSha = null; hero = { interval: 7, tint: 78, photos: [] }; }
+  heroSaved = JSON.stringify(hero); renderHero();
+}
+function renderHero() {
+  $('#photos').innerHTML = hero.photos.map((p, i) => `<div class="photo${p._new ? ' pending' : ''}">
+    <img src="${esc(previews[p.src] || '../' + p.src)}" alt=""><div class="tint" style="--t:${hero.tint / 100}"></div>
+    <span class="num">${i + 1}${p._new ? ' · not saved' : ''}</span>
+    <div class="ctl"><button class="btn sm" data-ph="left" data-i="${i}" ${i ? '' : 'disabled'} title="Move earlier">←</button><button class="btn sm" data-ph="right" data-i="${i}" ${i < hero.photos.length - 1 ? '' : 'disabled'} title="Move later">→</button><button class="btn sm danger" data-ph="del" data-i="${i}">Remove</button></div></div>`).join('');
+  $('#ph-tint').value = hero.tint; $('#tint-val').textContent = `(${hero.tint}%)`; $('#ph-int').value = String(hero.interval);
+  $('#ph-save').disabled = !heroDirty();
+}
+$('#photos').addEventListener('click', e => {
+  const b = e.target.closest('[data-ph]'); if (!b) return; const i = Number(b.dataset.i), a = hero.photos;
+  if (b.dataset.ph === 'left') [a[i - 1], a[i]] = [a[i], a[i - 1]];
+  if (b.dataset.ph === 'right') [a[i + 1], a[i]] = [a[i], a[i + 1]];
+  if (b.dataset.ph === 'del') a.splice(i, 1);
+  renderHero(); phStatus('');
+});
+$('#ph-tint').addEventListener('input', e => { hero.tint = Number(e.target.value); $('#tint-val').textContent = `(${hero.tint}%)`; document.querySelectorAll('.photo .tint').forEach(t => t.style.setProperty('--t', hero.tint / 100)); $('#ph-save').disabled = !heroDirty(); });
+$('#ph-int').addEventListener('change', e => { hero.interval = Number(e.target.value); renderHero(); });
+const phStatus = (t, cls = '') => { const el = $('#ph-status'); el.textContent = t; el.style.color = cls === 'err' ? '#ff8a90' : cls === 'ok' ? 'var(--good)' : ''; };
+function resize(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const max = 2400, k = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error(`${file.name} isn't an image this browser can read`)); };
+    im.src = url;
+  });
+}
+$('#ph-file').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for (const f of files) {
+    try {
+      phStatus(`Preparing ${f.name}…`);
+      const dataUrl = await resize(f);
+      const name = `images/hero/${Date.now().toString(36)}-${slug(f.name.replace(/\.[^.]+$/, '')).slice(0, 40)}.jpg`;
+      previews[name] = dataUrl;
+      hero.photos.push({ src: name, _new: true });
+    } catch (err) { phStatus(err.message, 'err'); }
+  }
+  renderHero(); if (files.length) phStatus(`${files.length} photo${files.length > 1 ? 's' : ''} ready. Click Save photos to put them on the site.`);
+});
+$('#ph-save').onclick = async () => {
+  $('#ph-save').disabled = true;
+  try {
+    const before = JSON.parse(heroSaved).photos.map(p => p.src);
+    for (const p of hero.photos.filter(p => p._new)) {
+      phStatus('Uploading photos…');
+      await ghReq('PUT', p.src, { message: 'Add hero photo', content: previews[p.src].split(',')[1], branch: BRANCH });
+      delete p._new;
+    }
+    const out = JSON.stringify({ interval: hero.interval, tint: hero.tint, photos: hero.photos.map(p => ({ src: p.src })) }, null, 2) + '\n';
+    phStatus('Saving…');
+    const r = await ghReq('PUT', HERO_PATH, { message: 'Update hero photos from site admin', content: b64enc(out), branch: BRANCH, ...(heroSha ? { sha: heroSha } : {}) });
+    heroSha = r.content.sha;
+    for (const src of before.filter(s => !hero.photos.some(p => p.src === s))) {
+      try { const f = await ghReq('GET', src); await ghReq('DELETE', src, { message: 'Remove hero photo', sha: f.sha, branch: BRANCH }); } catch {}
+    }
+    heroSaved = JSON.stringify(hero); renderHero();
+    phStatus('Saved. The homepage will update in about a minute.', 'ok');
+  } catch (err) {
+    phStatus(err.status === 409 || err.status === 422 ? 'The photo settings changed somewhere else. Reload the page and try again.' : 'Save failed: ' + err.message, 'err');
+    renderHero();
+  }
 };
 
 // ---------- matching
@@ -566,7 +674,7 @@ $('#download').onclick = () => {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   a.download = `ablive-work-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-window.addEventListener('beforeunload', e => { if (dirty() && !demo) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if ((dirty() || heroDirty()) && !demo) { e.preventDefault(); e.returnValue = ''; } });
 
 // ---------- start
 (async () => {
