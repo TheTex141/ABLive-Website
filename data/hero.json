@@ -1,5 +1,39 @@
 {
   "interval": 7,
-  "tint": 78,
-  "photos": []
+  "tint": 68,
+  "photos": [
+    {
+      "src": "images/hero/cup-of-nations.jpg"
+    },
+    {
+      "src": "images/hero/ewc-team-spirit.jpg"
+    },
+    {
+      "src": "images/hero/mvp-boxing.jpg"
+    },
+    {
+      "src": "images/hero/ewc-club-champions.jpg"
+    },
+    {
+      "src": "images/hero/fifae-finals.jpg"
+    },
+    {
+      "src": "images/hero/ewc-crew.jpg"
+    },
+    {
+      "src": "images/hero/ewc-stage.jpg"
+    },
+    {
+      "src": "images/hero/bfbs-pro-league.jpg"
+    },
+    {
+      "src": "images/hero/champions-set.jpg"
+    },
+    {
+      "src": "images/hero/studio-wrap.jpg"
+    },
+    {
+      "src": "images/hero/esl-one-crew.jpg"
+    }
+  ]
 }
