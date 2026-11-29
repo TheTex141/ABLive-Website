@@ -139,7 +139,7 @@ textarea{min-height:96px;resize:vertical}
     <p class="hint">Paste a GitHub token once and choose a password. The token is encrypted with your password and stored with the site, so after this you only ever need the password, on any device.</p>
     <form id="setup-form">
       <div class="row" style="--c:1">
-        <label>GitHub access token<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+        <label>GitHub access token<input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="github_pat_…" required></label>
       </div>
       <div class="row" style="margin-top:12px">
         <label>New password<input id="pw1" type="password" autocomplete="new-password" minlength="10" required></label>
@@ -325,7 +325,10 @@ $('#setup-form').addEventListener('submit', async e => {
   if (pw1.length < 10) return msg('#setup-msg', 'Use at least 10 characters.');
   if (pw1 !== pw2) return msg('#setup-msg', 'The two passwords don\'t match.');
   const btn = e.submitter || $('#setup-form button'); btn.disabled = true;
-  if (!$('#token').closest('.row').classList.contains('hide')) token = $('#token').value.trim();
+  if (!$('#token').closest('.row').classList.contains('hide')) {
+    token = $('#token').value.replace(/\s+/g, '');
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) { btn.disabled = false; return msg('#setup-msg', `That doesn't look like a whole GitHub token (${token.length} characters). It should start with github_pat_ and be about 93 characters long. Clear the box and paste it again.`); }
+  }
   msg('#setup-msg', 'Checking the token and saving…', 'merge');
   try {
     await loadRemote();
