@@ -2,6 +2,20 @@
   "version": 1,
   "clients": [
     {
+      "id": "matchrooom",
+      "name": "Matchrooom",
+      "grid": [
+        "Matchrooom"
+      ],
+      "aliases": [],
+      "role": "Vision Engineer",
+      "years": [
+        2026
+      ],
+      "bio": "Broadcast and Vision Engineer for: WST (world snooker tour), Matchroom Boxing & WDC (World Darts Championship",
+      "card": true
+    },
+    {
       "id": "the-yogscast",
       "name": "The Yogscast",
       "grid": [
