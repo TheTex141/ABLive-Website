@@ -95,7 +95,7 @@
       "role": "XPression integrator & operator",
       "years": [],
       "bio": "I control the stadium graphics at Premier League home fixtures.",
-      "card": true
+      "card": false
     },
     {
       "id": "nep-uk",
@@ -175,7 +175,7 @@
       "role": "",
       "years": [],
       "bio": "",
-      "card": false
+      "card": true
     },
     {
       "id": "meta-and-microsoft",
@@ -259,7 +259,7 @@
       "role": "",
       "years": [],
       "bio": "",
-      "card": false
+      "card": true
     },
     {
       "id": "malta-cyber-series-7",
@@ -328,7 +328,7 @@
       "role": "Studio design & integration",
       "years": [],
       "bio": "I designed and built a full production studio for in-person and remote streams, in a room that also serves as an MCR and a bootcamp.",
-      "card": true
+      "card": false
     },
     {
       "id": "projektgap",
