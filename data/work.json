@@ -40,9 +40,12 @@
       "aliases": [
         "EWC"
       ],
-      "role": "XPression GFX operator & integrator",
-      "years": [],
-      "bio": "I ran all the broadcast graphics and some of the in-arena graphics over six weeks, keeping updates and new custom graphics integrated and working.",
+      "role": "XPression GFX operator & integrator · Broadcast Engineer",
+      "years": [
+        2025,
+        2026
+      ],
+      "bio": "2025: XPression operator and part integrator, running all the broadcast graphics and some of the in-arena graphics over six weeks and keeping updates and new custom graphics working. 2026: broadcast engineer on Stages 3 and 4.",
       "card": true
     },
     {
@@ -66,19 +69,21 @@
     },
     {
       "id": "espn-mvp-boxing",
-      "name": "ESPN × MVP Boxing",
+      "name": "MVP Boxing",
       "grid": [
-        "ESPN"
+        "ESPN",
+        "MVP Boxing"
       ],
       "aliases": [
         "ESPN",
         "MVP",
-        "MVP Boxing",
-        "Most Valuable Promotions"
+        "Most Valuable Promotions",
+        "ESPN × MVP Boxing",
+        "MVP Boxing WF"
       ],
-      "role": "Solo Engineer",
+      "role": "Engineer in Charge · Solo Engineer",
       "years": [],
-      "bio": "The world feed for MVP's women's boxing event in London. I rigged a full flyaway gallery and remote camera positions in 24 hours, then took it all down after the show.",
+      "bio": "Engineer in Charge of the MVP Boxing world feed, covering the audio network, video over fibre, baseband video, up/down mapping and signal conversion. Also solo engineer on ESPN's world feed of MVP's women's boxing event in London: a full flyaway gallery and remote camera positions built in 24 hours, then derigged after the show.",
       "card": true
     },
     {
